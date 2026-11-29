@@ -1,0 +1,531 @@
+----
+PHYS
+STRF
+400H
+PHYE
+DDR3
+SIZ3
+SIZ2
+DINT
+USYN
+LSYN
+MFAS
+LMBE
+RACE
+PASS
+----
+
+Technicolor Gateway
+(c) 2012, All rights reserved
+
+Decompressing Bootloader................................
+Gateway initialization sequence started
+Boot Loader Version : 2.0.16
+CPU                 : BCM63168-D0
+RAM                 : 128MB
+Flash               : 64MB NAND, blocksize=16KB, pagesize=512B
+Board Mnemonic      : VDNT-W
+Market ID           : FFFC
+Booting             : Bank 1
+SW Version          : 0.0.0.0.0
+CPU                 : BCM63168-D0
+RAM                 : 128MB
+Flash               : 64MB NAND, blocksize=16KB, pagesize=512B
+Board Mnemonic      : VDNT-W
+Market ID           : FFFC
+Starting the Linux kernel
+
+[    0.000000] Initializing cgroup subsys cpu
+[    0.000000] Linux version 3.4.11-rt19 (repowrt-builder@83f47272db15) (gcc version 4.6.4 (OpenWrt/Linaro GCC 4.6-2013.05 r46610) ) #1 SMP PREEMPT Tue Oct 31 01:13:35 UTC 2017
+[    0.000000] VDNT-W prom init
+[    0.000000] CPU revision is: 0002a080 (Broadcom BMIPS4350)
+[    0.000000] Reserving DSL memory: 010CE000-011FFFFF
+[    0.000000] Determined physical RAM map:
+[    0.000000]  memory: 010cc000 @ 00002000 (usable)
+[    0.000000]  memory: 06ddf000 @ 01200000 (usable)
+[    0.000000] Wasting 64 bytes for tracking 2 unused pages
+[    0.000000] Zone PFN ranges:
+[    0.000000]   DMA      0x00000002 -> 0x00001000
+[    0.000000]   Normal   0x00001000 -> 0x00007fdf
+[    0.000000] Movable zone start PFN for each node
+[    0.000000] Early memory PFN ranges
+[    0.000000]     0: 0x00000002 -> 0x000010ce
+[    0.000000]     0: 0x00001200 -> 0x00007fdf
+[    0.000000] On node 0 totalpages: 32427
+[    0.000000] free_area_init_node: node 0, pgdat 804b0ad0, node_mem_map 81200040
+[    0.000000]   DMA zone: 32 pages used for memmap
+[    0.000000]   DMA zone: 0 pages reserved
+[    0.000000]   DMA zone: 4062 pages, LIFO batch:0
+[    0.000000]   Normal zone: 224 pages used for memmap
+[    0.000000]   Normal zone: 28109 pages, LIFO batch:7
+[    0.000000] PERCPU: Embedded 7 pages/cpu @81303000 s5536 r8192 d14944 u32768
+[    0.000000] pcpu-alloc: s5536 r8192 d14944 u32768 alloc=8*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 32171
+[    0.000000] Kernel command line: root=31:0 ro noinitrd memsize=0x7FDD000 btab=0xc004020c btab_bootid=1 tbbt_addr=0x3eb0000 console=ttyS0,115200 root=/dev/mtdblock1 rootfstype=squashfs irqaffinity=0 console=ttyS0,115200 root=/dev/mtdblock1 rootfstype=squashfs irqaffinity=0
+[    0.000000] PID hash table entries: 512 (order: -1, 2048 bytes)
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes)
+[    0.000000] Primary instruction cache 64kB, VIPT, 4-way, linesize 16 bytes.
+[    0.000000] Primary data cache 32kB, 2-way, VIPT, cache aliases, linesize 16 bytes
+[    0.000000] allocated 261864 bytes of page_cgroup
+[    0.000000] please try 'cgroup_disable=memory' option if you don't want memory cgroups
+[    0.000000] Memory: 122956k/129708k available (3795k kernel code, 6752k reserved, 945k data, 212k init, 0k highmem)
+[    0.000000] Preemptible hierarchical RCU implementation.
+[    0.000000] NR_IRQS:128
+[    0.000000] console [ttyS0] enabled
+[    0.000000] Allocating memory for DSP module core and initialization code
+[    0.000000] Allocated DSP module memory - CORE=0x0 SIZE=0, INIT=0x0 SIZE=0
+[    0.004000] Calibrating delay loop... 397.31 BogoMIPS (lpj=198656)
+[    0.016000] pid_max: default: 32768 minimum: 301
+[    0.017000] Mount-cache hash table entries: 512
+[    0.018000] --Kernel Config--
+[    0.019000]   SMP=1
+[    0.020000]   PREEMPT=1
+[    0.021000]   DEBUG_SPINLOCK=0
+[    0.022000]   DEBUG_MUTEXES=0
+[    0.023000] Initializing cgroup subsys debug
+[    0.024000] Initializing cgroup subsys memory
+[    0.025000] Initializing cgroup subsys blkio
+[    0.026000] Broadcom Logger v0.1 Oct 31 2017 01:09:11
+[    0.035000] CPU revision is: 0002a080 (Broadcom BMIPS4350)
+[    0.035000] Primary instruction cache 64kB, VIPT, 4-way, linesize 16 bytes.
+[    0.035000] Primary data cache 32kB, 2-way, VIPT, cache aliases, linesize 16 bytes
+[    0.047000] Brought up 2 CPUs
+[    0.055000] NET: Registered protocol family 16
+[    0.058000] Enabling watchdog
+[    0.170000] Internal 1P2 VREG will be shutdown if unused...Used, leave it on (00008f54-00008978=1500>=300)
+[    0.172000] registering PCI controller with io_map_base unset
+[    0.399000] registering PCI controller with io_map_base unset
+[    0.400000] gpiochip_add: registered GPIOs 0 to 51 on device: bcm963xx-gpio
+[    0.416000] bio: create slab <bio-0> at 0
+[    0.419000] SCSI subsystem initialized
+[    0.420000] usbcore: registered new interface driver usbfs
+[    0.421000] usbcore: registered new interface driver hub
+[    0.422000] usbcore: registered new device driver usb
+[    0.423000] PCI host bridge to bus 0000:00
+[    0.424000] pci_bus 0000:00: root bus resource [mem 0xa0f00000-0xa0ffffff]
+[    0.425000] pci_bus 0000:00: root bus resource [io  0xa2000000-0xa200ffff]
+[    0.426000] pci 0000:00:00.0: [14e4:435f] type 00 class 0x028000
+[    0.427000] pci 0000:00:00.0: reg 10: [mem 0x10004000-0x10005fff]
+[    0.428000] pci 0000:00:09.0: [14e4:6300] type 00 class 0x0c0310
+[    0.429000] pci 0000:00:09.0: reg 10: [mem 0x10002600-0x100026ff]
+[    0.430000] pci 0000:00:0a.0: [14e4:6300] type 00 class 0x0c0320
+[    0.431000] pci 0000:00:0a.0: reg 10: [mem 0x10002500-0x100025ff]
+[    0.433000] PCI host bridge to bus 0000:01
+[    0.434000] pci_bus 0000:01: root bus resource [mem 0x11000000-0x11efffff]
+[    0.435000] pci_bus 0000:01: root bus resource [??? 0x00000000 flags 0x0]
+[    0.436000] pci 0000:01:00.0: [14e4:6326] type 01 class 0x060400
+[    0.437000] pci 0000:01:00.0: PME# supported from D0 D3hot
+[    0.438000] pci 0000:01:00.0: PCI bridge to [bus 02-02]
+[    0.439000] bcmhs_spi bcmhs_spi.1: master is unqueued, this is deprecated
+[    0.440000] bcmleg_spi bcmleg_spi.0: master is unqueued, this is deprecated
+[    0.443000] skbFreeTask created successfully
+[    0.444000] gbpm_do_work scheduled
+[    0.445000] [0;34mBLOG v3.0 Initialized[0m
+[    0.446000] BLOG Rule v1.0 Initialized
+[    0.447000] Broadcom IQoS v0.1 Oct 31 2017 01:12:30 initialized
+[    0.448000] Broadcom GBPM v0.1 Oct 31 2017 01:12:31 initialized
+[    0.449000] NET: Registered protocol family 8
+[    0.450000] NET: Registered protocol family 20
+[    0.451000] Switching to clocksource MIPS
+[    0.456000] NET: Registered protocol family 2
+[    0.461000] IP route cache hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.468000] TCP established hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.475000] TCP bind hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.482000] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.488000] TCP: reno registered
+[    0.491000] UDP hash table entries: 128 (order: 0, 4096 bytes)
+[    0.497000] UDP-Lite hash table entries: 128 (order: 0, 4096 bytes)
+[    0.504000] NET: Registered protocol family 1
+[    0.508000] PCI: CLS mismatch (64 != 16), using 16 bytes
+[    0.514000] bcm_tstamp initialized, (hpt_freq=200000000 2us_div=200 2ns_mult=5 2ns_shift=0)
+[    0.526000] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.531000] jffs2: version 2.2 (NAND) (SUMMARY) (ZLIB) (LZMA) (RTIME) (CMODE_PRIORITY) ?? 2001-2006 Red Hat, Inc.
+[    0.543000] fuse init (API version 7.18)
+[    0.547000] msgmni has been set to 240
+[    0.553000] io scheduler noop registered (default)
+[    0.564000] Broadcom NAND controller (BrcmNand Controller)
+[    0.569000] mtd->oobsize=0, mtd->eccOobSize=0
+[    0.573000] NAND_CS_NAND_XOR=00000000
+[    0.577000] Disabling XOR: Before: SEL=40000001, XOR=00000000
+[    0.583000] Disabling XOR: After: SEL=40000000, XOR=00000000
+[    0.589000] B4: NandSelect=40000000, nandConfig=04042300, chipSelect=0
+[    0.595000] brcmnand_read_id: CS0: dev_id=20762076
+[    0.600000] After: NandSelect=40000000, nandConfig=04042300
+[    0.606000] Block size=00004000, erase shift=14
+[    0.611000] NAND Config: Reg=04042300, chipSize=64 MB, blockSize=16K, erase_shift=e
+[    0.619000] busWidth=1, pageSize=512B, page_shift=9, page_mask=000001ff
+[    0.625000] timing1 not adjusted: 6574845b
+[    0.630000] timing2 not adjusted: 00001e96
+[    0.634000] BrcmNAND mfg 20 76 ST ST_NAND512W3A 64MB on CS0
+[    0.640000] 
+[    0.640000] Found NAND on CS0: ACC=f7ff1010, cfg=04042300, flashId=20762076, tim1=6574845b, tim2=00001e96
+[    0.651000] BrcmNAND version = 0x0400 64MB @00000000
+[    0.656000] brcmnand_scan: B4 nand_select = 40000000
+[    0.661000] brcmnand_scan: After nand_select = 40000000
+[    0.667000] page_shift=9, bbt_erase_shift=14, chip_shift=26, phys_erase_shift=14
+[    0.674000] Brcm NAND controller version = 4.0 NAND flash size 64MB @1c000000
+[    0.682000] brcmnand_scan:  mtd->oobsize=16
+[    0.686000] brcmnand_scan: oobavail=12, eccsize=512, writesize=512
+[    0.692000] brcmnand_scan, eccsize=512, writesize=512, eccsteps=1, ecclevel=15, eccbytes=3
+[    0.703000] Gateway flash mapping
+[    0.708000] [NAND] : tBBT loaded
+[    0.708000] 
+[    0.712000] Technicolor nand flash translation layer initialized.
+[    0.718000] flash mapping initialized, size=62 Mb
+[    0.723000] parse_btab: num_banks (5)
+[    0.727000] Creating 1 MTD partitions on "technicolor-nand-tl":
+[    0.733000] 0x000001800000-0x000002a50000 : "rootfs"
+[    0.740000] Creating 5 MTD partitions on "technicolor-nand-tl":
+[    0.746000] 0x000000080000-0x000001600000 : "userfs"
+[    0.753000] 0x000001600000-0x000002a50000 : "bank_1"
+[    0.760000] 0x000002a50000-0x000003ea0000 : "bank_2"
+[    0.767000] 0x000000020000-0x000000040000 : "eripv2"
+[    0.774000] 0x000000040000-0x000000080000 : "rawstorage"
+[    0.781000] Creating 1 MTD partitions on "technicolor-nand-tl":
+[    0.786000] 0x00000001fffd-0x000000020000 : "blversion"
+[    0.797000] PPP generic driver version 2.4.2
+[    0.802000] PPP BSD Compression module registered
+[    0.806000] PPP Deflate Compression module registered
+[    0.811000] NET: Registered protocol family 24
+[    0.816000] brcmboard: brcm_board_init entry
+[    0.820000] DYING GASP IRQ initialized 
+[    0.824000] Serial: BCM63XX driver $Revision: 3.00 $
+[    0.829000] [0;33mMagic SysRq with Auxilliary trigger char enabled (type ^ h for list of supported commands)[0m
+[    0.840000] ttyS0 at MMIO 0xb0000180 (irq = 13) is a BCM63XX
+[    0.846000] ttyS1 at MMIO 0xb00001a0 (irq = 42) is a BCM63XX
+[    0.852000] Total # RxBds=1448
+[    0.855000] bcmPktDmaBds_init: Broadcom Packet DMA BDs initialized
+[    0.855000] 
+[    0.863000] bcmPktDma_init: Broadcom Packet DMA Library initialized
+[    0.869000] IPSEC SPU: SUCCEEDED 
+[    0.873000] GACT probability NOT on
+[    0.876000] Mirror/redirect action on
+[    0.880000] u32 classifier
+[    0.883000]     input device check on
+[    0.886000]     Actions configured
+[    0.891000] TCP: cubic registered
+[    0.894000] NET: Registered protocol family 10
+[    0.900000] IPv6 over IPv4 tunneling driver
+[    0.908000] NET: Registered protocol family 17
+[    0.912000] Bridge firewalling registered
+[    0.916000] Initializing MCPD Module
+[    0.919000] Ebtables v2.0 registered
+[    0.924000] ebt_time registered
+[    0.926000] ebt_ftos registered
+[    0.930000] 8021q: 802.1Q VLAN Support v1.8
+[    0.944000] VFS: Mounted root (squashfs filesystem) readonly on device 31:1.
+[    0.952000] Freeing unused kernel memory: 212k freed
+open: No such file or directory
+open: No such file or directory
+[    2.512000] init: Console is alive
+[    6.772000] Button Hotplug driver version 0.4.1
+[    6.820000] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    6.827000] PCI: Enabling device 0000:00:0a.0 (0000 -> 0002)
+[    6.832000] ehci_hcd 0000:00:0a.0: setting latency timer to 64
+[    6.838000] ehci_hcd 0000:00:0a.0: EHCI Host Controller
+[    6.844000] ehci_hcd 0000:00:0a.0: new USB bus registered, assigned bus number 1
+[    6.851000] ehci_hcd 0000:00:0a.0: Enabling legacy PCI PM
+[    6.878000] ehci_hcd 0000:00:0a.0: irq 18, io mem 0x10002500
+[    6.889000] ehci_hcd 0000:00:0a.0: USB f.f started, EHCI 1.00
+[    6.895000] hub 1-0:1.0: USB hub found
+[    6.898000] hub 1-0:1.0: 2 ports detected
+[    6.918000] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    6.924000] PCI: Enabling device 0000:00:09.0 (0000 -> 0002)
+[    6.929000] ohci_hcd 0000:00:09.0: setting latency timer to 64
+[    6.935000] ohci_hcd 0000:00:09.0: OHCI Host Controller
+[    6.941000] ohci_hcd 0000:00:09.0: new USB bus registered, assigned bus number 2
+[    6.948000] ohci_hcd 0000:00:09.0: irq 17, io mem 0x10002600
+[    7.010000] hub 2-0:1.0: USB hub found
+[    7.013000] hub 2-0:1.0: 2 ports detected
+[    7.030000] Initializing USB Mass Storage driver...
+[    7.035000] usbcore: registered new interface driver usb-storage
+[    7.041000] USB Mass Storage support registered.
+[    7.057000] init: - preinit -
+[    9.079000] jffs2: Empty flash at 0x01211044 ends at 0x01211200
+[    9.331000] jffs2: notice: (255) jffs2_build_xattr_subsystem: complete building xattr subsystem, 1 of xdatum (1 unchecked, 0 orphan) and 51 of xref (0 dead, 0 orphan) found.
+switching to overlay
+[    9.458000] insmod: module is already loaded - bankmgr
+HOMEWARE_CONFIG_ON_ACTIVE_BANK
+mounting overlayfs fs
+open: No such file or directory
+[   10.477000] jffs2: notice: (296) check_node_data: wrong data CRC in data node at 0x01211244: read 0xd949cb30, calculated 0x96d4d797.
+1+0 records in
+1+0 records out
+[   11.077000] tommath: module license 'unspecified' taints kernel.
+[   11.083000] Disabling lock debugging due to kernel taint
+[   11.249000] eRIPv2 secrets passed correctly to Linux
+[   11.288000] Dsl Annex A board
+[   11.290000] Set board (VDNT-W)
+[   11.634000] procd: - early -
+[   12.310000] procd: - watchdog -
+[   12.317000] procd: - ubus -
+[   12.726000] procd: - init -
+[   13.935000] jffs2: notice: (408) check_node_data: wrong data CRC in data node at 0x01210000: read 0x55101fe, calculated 0x7399244d.
+[   16.213000] input: gpio-keys-polled as /devices/platform/gpio-keys-polled.0/input/input0
+[   16.249000] Initializing XFRM netlink socket
+[   16.258000] NET: Registered protocol family 15
+[   16.268000] IPv4 over IPv4 tunneling driver
+[   16.323000] L2TP core: blog_l2tp_rcv_check 
+[   16.326000] L2TP core driver, V2.0
+[   16.333000] L2TP netlink interface
+[   16.341000] nat46: module (version 1cd9fc7025906e1825767b05615d2cf02e1528da) loaded.
+[   16.353000] gre: GRE over IPv4 demultiplexor driver
+[   16.364000] ip_gre: GRE over IPv4 tunneling driver
+[   16.378000] ip6_gre: GRE over IPv6 tunneling driver
+[   16.390000] ip6_tables: (C) 2000-2006 Netfilter Core Team
+[   16.455000] ncr_master_key_set_internal
+[   16.460000] ncr: driver 0.2-mr1 loaded.
+[   16.468000] Netfilter messages via NETLINK v0.30.
+[   16.480000] ip_set: protocol 6
+[   16.549000] bcmxtmrt: Broadcom BCM3168D0 ATM/PTM Network Device v0.7 Oct 30 2017 23:46:17
+[   16.624000] OSCK Loaded!
+[   16.725000] Client Private Key Loaded!
+[   16.752000] Broadcom Ingress QoS Module  Char Driver v0.1 Oct 30 2017 23:44:44 Registered<243>[0m
+[   16.766000] 
+[   16.766000] Broadcom Ingress QoS ver 0.1 initialized
+[   16.780000] BPM: tot_mem_size=134217728B (128MB), buf_mem_size <10%> =13421770B (12MB), num of buffers=6657, buf size=2016
+[   16.791000] Broadcom BPM Module Char Driver v0.1 Oct 30 2017 23:44:00 Registered<244>[0m
+[   16.954000] NBUFF v1.0 Initialized
+[   16.973000] [0;36;44mInitialized fcache state[0m
+[   16.977000] [0;36;44mBroadcom Packet Flow Cache  Char Driver v2.2 Oct 30 2017 23:44:44 Registered<242>[0m
+[   16.987000] Created Proc FS /procfs/fcache
+[   16.991000] [0;36;44mBroadcom Packet Flow Cache registered with netdev chain[0m
+[   16.999000] [0;36;44mBroadcom Packet Flow Cache learning via BLOG enabled.[0m
+[   17.007000] [0;35m[FHW]  pktDbgLvl[0xc0628100]=0[0m
+[   17.012000] [0;34m[FHW]  fhw_construct: [0m
+[   17.017000] [0;36;44mInitialized Fcache HW accelerator layer state[0m
+[   17.025000] flwStatsThread created
+[   17.052000] [0;36;44mConstructed Broadcom Packet Flow Cache v2.2 Oct 30 2017 23:44:44[0m
+[   17.141000] chipId 0x631680D0
+[   17.144000] Broadcom Forwarding Assist Processor (FAP) Char Driver v0.1 Oct 30 2017 23:44:38 Registered <241>
+[   17.154000] Enabling SMISBUS PHYS_FAP_BASE[0] is 0x10c01000
+[   17.203000] FAP Soft Reset Done
+[   17.206000] 4ke Reset Done
+[   17.224000] Enabling SMISBUS PHYS_FAP_BASE[1] is 0x10c01000
+[   17.251000] FAP Soft Reset Done
+[   17.254000] 4ke Reset Done
+[   17.272000] FAP Debug values at 0xa4fa34c0 0xa48234c0
+[   17.283000] fapGso_LoopBkThread created successfully
+[   17.287000] Allocated FAP0 SWQ_HOST2FAP_GSO_LOOPBACK_Q mem=a7230000 : 16384 bytes
+[   17.295000] Allocated FAP0 SWQ_FAP2HOST_GSO_LOOPBACK_Q mem=a7200000 : 16384 bytes
+[   17.302000] GSO LOOPBACK Cached HOST2FAP Q INFO:
+[   17.302000]  Swq =b0825ee0 qStart=a7230000 qEnd=a7234000 msgSize=4 dqm=18 fapId=0
+[   17.315000] GSO LOOPBACK Cached FAP2HOST Q INFO:
+[   17.315000]  Swq =b0825eb0 qStart=a7200000 qEnd=a7204000 msgSize=2 dqm=19 fapId=0
+[   17.327000] Allocated FAP0 SWQ_FAP2HOST_WFD_Q mem=a5c94000 : 7200 bytes
+[   17.334000] Allocated FAP1 SWQ_FAP2HOST_WFD_Q mem=a4f6e000 : 7200 bytes
+[   17.341000] Allocated FAP0 SWQ_FAP2HOST_WFD_Q mem=a5c42000 : 7200 bytes
+[   17.348000] Allocated FAP1 SWQ_FAP2HOST_WFD_Q mem=a4ed0000 : 7200 bytes
+[   17.355000] Allocated FAP0 TM SDRAM Queue Storage (a4fb4550) : 390144 bytes @ a4880000
+[   17.363000] Allocated FAP1 TM SDRAM Queue Storage (a4834550) : 390144 bytes @ a4900000
+[   17.379000] [0;34m[NTC fapProto] fapReset  : Reset FAP Protocol layer[0m
+[   17.382000] [FAP0] DSPRAM : stack <0x80000000><1792>, global <0x80000700><4576>, free <1824>, total<8192>
+[   17.382000] [FAP1] DSPRAM : stack <0x80000000><1792>, global <0x80000700><4576>, free <1824>, total<8192>
+[   17.382000] [FAP0] PSM : addr<0x80002000>, used <24448>, free <128>, total <24576>
+[   17.382000] [FAP1] PSM : addr<0x80002000>, used <24448>, free <128>, total <24576>
+[   17.382000] [FAP0] DQM : availableMemory 14668 bytes, nextByteAddress 0xE00048B0
+[   17.382000] [FAP1] DQM : availableMemory 14668 bytes, nextByteAddress 0xE00048B0
+[   17.385000] [FAP0] Initializing FAP4KE GSO LOOPBACK on fapIdx=0 ...
+[   17.386000] [FAP1] IC Timer started
+[   17.386000] [FAP0] SWQ: HOST2FAP_GSO_LOOPBACK 
+[   17.386000] [FAP1] FAP4KE WFD Init Done...
+[   17.386000] [FAP0] >>>>------------------
+[   17.386000] [FAP0] swq =80007ee0 msgSize =4 words , maxDepth=1024
+[   17.386000] [FAP0] qStart =a7230000 qEnd=a7234000
+[   17.386000] [FAP0] rdPtr =a7230000 wrPtr=a7230000 count=0
+[   17.386000] [FAP0]  swq->interrupts 0 processed =0 dropped =0 
+[   17.386000] [FAP0]  Associated DQM=18 dir HOST2FAP
+[   17.386000] [FAP0] ------------------<<<<
+[   17.386000] [FAP0] SWQ: FAP2HOST_GSO_LOOPBACK 
+[   17.386000] [FAP0] >>>>------------------
+[   17.386000] [FAP0] swq =80007eb0 msgSize =2 words , maxDepth=2048
+[   17.386000] [FAP0] qStart =a7200000 qEnd=a7204000
+[   17.386000] [FAP0] rdPtr =a7200000 wrPtr=a7200000 count=0
+[   17.386000] [FAP0]  swq->interrupts 0 processed =0 dropped =0 
+[   17.386000] [FAP0]  Associated DQM=19 dir FAP2HOST
+[   17.387000] [FAP0] ------------------<<<<
+[   17.387000] [FAP0] FAP4KE GSO LOOPBACK Init Done...
+[   17.387000] [FAP0] IC Timer started
+[   17.387000] [FAP0] FAP4KE WFD Init Done...
+[   17.388000] [FAP1] FAP BPM Initialized.
+[   17.390000] [FAP0] FAP BPM Initialized.
+[   17.553000] [0;36;44mBroadcom Packet Flow Cache HW acceleration enabled.[0m
+[   17.560000] fapDrv_construct: FAP0: pManagedMemory=b0820650. wastage 8 bytes
+[   17.567000] fapDrv_construct: FAP1: pManagedMemory=b0a20650. wastage 8 bytes
+[   17.574000] bcmPktDma_bind: FAP Driver binding successfull
+[   17.580000] [FAP1] FAP TM: ON
+[   17.583000] [FAP0] FAP TM: ON
+[   17.623000] Broadcom BCM63168D0 Ethernet Network Device v0.1 Oct 30 2017 23:46:10
+[   17.630000] fapDrv_psmAlloc: fapIdx=0, size: 4800, offset=b0820650 bytes remaining 7000
+[   17.638000] ETH Init: Ch:0 - 200 tx BDs at 0xb0820650
+[   17.643000] fapDrv_psmAlloc: fapIdx=1, size: 4800, offset=b0a20650 bytes remaining 7000
+[   17.652000] ETH Init: Ch:1 - 200 tx BDs at 0xb0a20650
+[   17.657000] fapDrv_psmAlloc: wastage 8 bytes
+[   17.661000] fapDrv_psmAlloc: fapIdx=0, size: 4808, offset=b0821910 bytes remaining 2184
+[   17.670000] ETH Init: Ch:0 - 600 rx BDs at 0xb0821910
+[   17.675000] [FAP0] enetRxChannel 0
+[   17.681000] fapDrv_psmAlloc: wastage 8 bytes
+[   17.685000] fapDrv_psmAlloc: fapIdx=1, size: 4808, offset=b0a21910 bytes remaining 2184
+[   17.693000] ETH Init: Ch:1 - 600 rx BDs at 0xb0a21910
+[   17.698000] [FAP1] enetRxChannel 1
+[   17.717000] dgasp: kerSysRegisterDyingGaspHandler: bcmsw registered 
+[   17.728000] eth0: <Int sw port: 2> <Logical : 02> PHY_ID <0x00000003 : 0x03> MAC : 9C:97:26:BB:B1:3C
+[   17.741000] eth1: <Int sw port: 1> <Logical : 01> PHY_ID <0x00000002 : 0x02> MAC : 9C:97:26:BB:B1:3C
+[   17.753000] eth2: <Int sw port: 0> <Logical : 00> PHY_ID <0x00000001 : 0x01> MAC : 9C:97:26:BB:B1:3C
+[   17.766000] eth3: <Int sw port: 3> <Logical : 03> PHY_ID <0x0004f004 : 0x04> MAC : 9C:97:26:BB:B1:3C
+[   17.848000] Ethernet Auto Power Down and Sleep: Enabled
+[   17.873000] Int switch port 3; Adv capability change : MII=0x01e1, GMII=0x0400
+[   17.887000]   Chip WAN Only Port 00000000, Defined WAN Only Port 00000000, WAN Only Port Result: 0x00000000
+[   17.896000]   Chip WAN Preffered Port 00000000, Defined WAN Preffered Port 00000000, WAN Preffered Port Result: 0x00000000
+[   17.907000]   Chip LAN Only Port 00000000, Defined LAN Only Port 00000000, LAN Only Port Result: 0x00000000
+[   17.934000] Broadcom 802.1Q VLAN Interface, v0.1
+[   17.946000] [1m[34mWifi Forwarding Driver is initialized![0m
+[   20.182000] --SMP support
+[   20.184000] wl: dsl_tx_pkt_flush_len=338
+[   20.188000] wl: norm_wmark_tot=1389, pktc_wmark_tot=1389
+[   20.199000] wl 0000:00:00.0: setting latency timer to 64
+[   20.204000] wl: passivemode=1
+[   20.207000] wl0: creating kthread wl0-kthrd
+[   20.229000] wl: napimode=0
+[   20.236000] Neither SPROM nor OTP has valid image
+[   20.240000] wl:srom/otp not programmed, using main memory mapped srom info(wombo board)
+[   20.248000] wl: ID=sb/0/
+[   20.251000] wl: ID=sb/0/
+[   20.253000] wl: loading /etc/wlan/bcm6362_map.bin
+[   20.258000] srom rev:8
+[   20.267000] wl: reading /etc/wlan/bcmcmn_nvramvars.bin, file size=32
+[   20.308000] wl0: allocskbmode=1 currallocskbsz=1024
+[   20.320000] [1m[34m wfd_bind: Dev wl%d wfd_idx 0 Type skb configured WFD thread wfd0-thrd RxQId (20), status (0) number_of_queues 2 qmask 0x3[0m
+[   20.333000] Instantiating WFD 0 thread
+[   20.340000] +++++ Added gso loopback support for dev=wl0 <84e47800>
+[   20.347000] wl0: Broadcom BCM435f 802.11 Wireless Controller 7.14.89.14.cpe4.16L03.0-kdb
+[   20.354000] dgasp: kerSysRegisterDyingGaspHandler: wl0 registered 
+[   20.381000] bcmxtmcfg: bcmxtmcfg_init entry
+[   20.451000] adsl: adsl_init entry
+[   20.465000] PCIe: No device found - Powering down
+[   20.474000] [0;34m[NTC arl] arlEnable : Enabled ARL binding to FAP[0m
+[   20.480000] Broadcom Address Resolution Logic Processor (ARL) Char Driver v0.1 Oct 30 2017 23:44:00 Registered <245>
+[   20.539000] nf_conntrack version 0.5.0 (1924 buckets, 7696 max)
+[   20.602000] Loading PCM shim driver
+[   20.861000] ufsd: trace mask set to 0000000f
+[   20.865000] ufsd: driver (8.6, Oct 31 2017 00:57:27, LBD=ON, delalloc, ioctl, rwm, tr) loaded at c13fc000
+[   20.865000] NTFS support included
+[   20.865000] Hfs+/HfsX support included
+[   20.865000] Big endian platform
+[   20.865000] optimized: size
+[   20.943000] ip_tables: (C) 2000-2006 Netfilter Core Team
+[   20.977000] PPPoL2TP kernel driver, V2.0
+[   21.032000] ctnetlink v0.93: registering with nfnetlink.
+[   21.048000] nf_conntrack_rtsp v0.7 loading
+[   21.084000] NF_TPROXY: Transparent proxy support initialized, version 4.1.0
+[   21.090000] NF_TPROXY: Copyright (c) 2006-2007 BalaBit IT Ltd.
+[   21.194000] xt_time: kernel timezone is -0000
+[   21.243000] nf_nat_rtsp v0.7 loading
+[   28.069000] Registered led device: wps:green
+[   28.073000] Registered led device: ethernet:green
+[   28.078000] Registered led device: usb:green
+[   28.083000] Registered led device: power:green
+[   28.088000] Registered led device: iptv:green
+[   28.092000] Registered led device: internet:red
+[   28.097000] Registered led device: power:red
+[   28.101000] Registered led device: internet:green
+[   28.106000] Registered led device: voip:green
+[   28.111000] Registered led device: broadband:green
+[   28.116000] Registered led device: wps:red
+[   28.120000] Registered led device: eco:blue
+[   28.124000] Registered led device: wireless:red
+[   28.129000] Registered led device: wireless:green
+[   28.134000] Registered led device: upgrade:blue
+[   28.142000] Registered led device: power:orange
+[   28.147000] Registered led device: internet:orange
+[   28.152000] Registered led device: wireless:orange
+[   28.158000] Registered led device: wps:orange
+Note: Loading 6300 MDK (default) driver for 63168 chip 
+Switch MDK: num_switches = 1
+Switch MDK: unit = 0; phy_pbmp = 0xf; config_pbmp = 0xf 
+Switch MDK link poll thread: unit=0; phypbmp=0xf config_pbmp=0xf
+[   31.041000] Energy Efficient Ethernet: Enabled
+AutoNeg is disabled and Duplex has changed
+
+AutoNeg is disabled and Speed has changed
+
+[   32.928000] monitor task is initialized pid= 1221 
+[   34.266000] bcmxtmcfg: DS xDSL G.inp Mode = DISABLED 
+[   34.270000] bcmxtmcfg: xDSL G.Fast Mode = DISABLED 
+[   34.276000] fapDrv_psmAlloc: fapIdx=1, size: 1600, offset=b0a22be0 bytes remaining 584
+[   34.284000] XTM Init: Ch:0 - 200 rx BDs at 0xb0a22be0
+[   34.289000] fapDrv_psmAlloc: fapIdx=1, size: 128, offset=b0a23220 bytes remaining 456
+[   34.297000] XTM Init: Ch:1 - 16 rx BDs at 0xb0a23220
+[   34.304000] bcmxtmrt: PTM/ATM Non-Bonding Mode configured in system
+[   34.310000] bcmxtmcfg: Out of sequence call to XTM_ASM_HANDLER::Uninitialize().  Recovering.
+[   34.319000] bcmxtmcfg: ATM Bonding configured in system. Fallback mode = Enabled 
+[   34.326000] bcmxtmcfg: Bonding State is DATA_IDLE 
+[   34.331000] bcmxtmcfg: SID MODE SET to 12 BIT MODE 
+[   34.336000] bcmxtmcfg: ATM Bonding Mgmt Log Area = 87adf514 
+[   34.342000] bcmxtmcfg: gulXtmMonitorValid(0xc11aedb4) = 1 
+[   34.996000] bcmxtmrt: TxPAF Status = Disabled 
+[   35.000000] bcmxtmrt: MAC address: 9c 97 26 bb b1 3c
+[   35.005000] [DoCreateDeviceReq.775]: register_netdev
+[   35.014000] [DoCreateDeviceReq.780]: register_netdev done
+[   35.020000] [FAP0] xtmCreateDevice : devId 0, encapType 0, headerLen 0
+[   35.026000] [FAP1] xtmCreateDevice : devId 0, encapType 0, headerLen 0
+[   35.715000] bcmxtmrt: TxPAF Status = Disabled 
+[   35.718000] bcmxtmrt: MAC address: 9c 97 26 bb b1 3c
+[   35.724000] [DoCreateDeviceReq.775]: register_netdev
+[   35.732000] [DoCreateDeviceReq.780]: register_netdev done
+[   35.738000] [FAP0] xtmCreateDevice : devId 1, encapType 0, headerLen 0
+[   35.744000] [FAP1] xtmCreateDevice : devId 1, encapType 0, headerLen 0
+[   36.431000] bcmxtmrt: TxPAF Status = Disabled 
+[   36.435000] bcmxtmrt: MAC address: 9c 97 26 bb b1 3c
+[   36.440000] [DoCreateDeviceReq.775]: register_netdev
+[   36.450000] [DoCreateDeviceReq.780]: register_netdev done
+[   36.455000] [FAP0] xtmCreateDevice : devId 2, encapType 0, headerLen 0
+[   36.461000] [FAP1] xtmCreateDevice : devId 2, encapType 0, headerLen 0
+[   47.193000] wl_event_open
+[   47.195000] wl_event_open COMPLETED
+Hostapd starting... (1)
+Hostapd starting... (2)
+[   50.110000] [FAP0] FAP TM: ON
+[   50.112000] [FAP1] FAP TM: ON
+[   50.190000] [FAP0] FAP TM: ON
+[   50.192000] [FAP1] FAP TM: ON
+[   54.311000] ADDRCONF(NETDEV_UP): atm_8_35: link is not ready
+[   54.531000] netdev path : atm_8_35_v0 -> atm_8_35
+[   54.535000] BCMVLAN : atm_8_35 mode was set to RG
+[   54.759000] ADDRCONF(NETDEV_UP): atm_8_81: link is not ready
+[   54.812000] netdev path : atm_8_81_v0 -> atm_8_81
+[   54.817000] BCMVLAN : atm_8_81 mode was set to RG
+[   55.045000] ADDRCONF(NETDEV_UP): ptm0: link is not ready
+[   55.099000] netdev path : ptm0_v881 -> ptm0
+[   55.103000] BCMVLAN : ptm0 mode was set to RG
+[   56.940000] eth3 (Int switch port: 3) (Logical Port: 3) Link UP 100 mbps full duplex
+[   62.337000] ADDRCONF(NETDEV_UP): eth0: link is not ready
+[   62.345000] device eth0 entered promiscuous mode
+[   62.388000] ADDRCONF(NETDEV_UP): br-lan: link is not ready
+[   62.438000] ADDRCONF(NETDEV_UP): eth1: link is not ready
+[   62.452000] device eth1 entered promiscuous mode
+[   62.481000] ADDRCONF(NETDEV_UP): eth2: link is not ready
+[   62.489000] device eth2 entered promiscuous mode
+[   62.522000] device eth3 entered promiscuous mode
+[   62.533000] br-lan: port 4(eth3) entered forwarding state
+[   62.538000] br-lan: port 4(eth3) entered forwarding state
+[   62.550000] ADDRCONF(NETDEV_CHANGE): br-lan: link becomes ready
+[   63.610000] device wl0 entered promiscuous mode
+[   63.614000] br-lan: port 5(wl0) entered forwarding state
+[   63.619000] br-lan: port 5(wl0) entered forwarding state
+[   64.545000] br-lan: port 4(eth3) entered forwarding state
+[   65.624000] br-lan: port 5(wl0) entered forwarding state
+[   76.124000] br_netlink_mcpd.c: Setting registration type 0 pid to 2903
+[   95.100000] netlink: 20 bytes leftover after parsing attributes.
+[   95.106000] netlink: 20 bytes leftover after parsing attributes.
+[   95.113000] netlink: 20 bytes leftover after parsing attributes.
+[   95.119000] netlink: 20 bytes leftover after parsing attributes.
+[   95.125000] netlink: 20 bytes leftover after parsing attributes.
+[   95.131000] netlink: 20 bytes leftover after parsing attributes.
+[   95.137000] netlink: 20 bytes leftover after parsing attributes.
+[   95.146000] netlink: 20 bytes leftover after parsing attributes.
+[   95.161000] netlink: 20 bytes leftover after parsing attributes.
+[   95.170000] netlink: 20 bytes leftover after parsing attributes.
+

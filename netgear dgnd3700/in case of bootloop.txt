@@ -1,0 +1,6 @@
+For posterity, the following steps allow to recover OpenWrt on a DGND3700v2 after this bug:
+
+Interrupt the bootloader countdown on the serial console.
+Open 192.168.1.1 in a browser.
+Upload and flash openwrt-23.05.2-bcm63xx-smp-netgear_dgnd3700-v2-squashfs-cfe.bin.
+After the automatic reboot the device runs OpenWrt again.
