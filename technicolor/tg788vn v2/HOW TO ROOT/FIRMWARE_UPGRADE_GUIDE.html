@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technicolor Gateway — Generic Firmware Upgrade Guide</title>
+  <style>
+    body {
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: #fff;
+    }
+    h1 {
+      font-size: 1.4rem;
+      border-bottom: 2px solid #222;
+      padding-bottom: 0.4rem;
+    }
+    h2 {
+      font-size: 1.05rem;
+      margin-top: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+    p {
+      margin: 0.5rem 0;
+    }
+    ul, ol {
+      margin: 0.5rem 0 0.75rem 1.25rem;
+      padding: 0;
+    }
+    li {
+      margin: 0.25rem 0;
+    }
+    .note {
+      background: #f6f6f6;
+      border-left: 4px solid #555;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+    }
+    pre {
+      background: #f4f4f4;
+      border: 1px solid #ddd;
+      padding: 0.75rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+    }
+    p code, li code {
+      background: #f4f4f4;
+      padding: 0.1rem 0.3rem;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0.75rem 0 1rem;
+      border: 1px solid #ddd;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #ccc;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Technicolor Gateway &mdash; Generic Firmware Upgrade Guide (BOOTP / TFTP)</h1>
+
+  <p><strong>This procedure works across most Technicolor gateways using BOOTP/TFTP recovery mode.</strong></p>
+
+  <div class="note">
+    <strong>NOTE:</strong> Always verify that your firmware file matches your exact router model and board mnemonic (for example, <code>VDNT-W</code>).&nbsp; <strong>Never unplug or power off the router while it is writing firmware to flash.</strong>
+  </div>
+
+  <h2>Prerequisites</h2>
+  <ul>
+    <li>A Windows PC connected directly to the router via an <strong>Ethernet cable</strong>.</li>
+    <li><strong>Tftpd32</strong> or <strong>Tftpd64</strong> (Portable version recommended).</li>
+    <li>A valid signed firmware image (<code>.rbi</code> or <code>.bli</code>) for your exact Technicolor gateway model.</li>
+    <li>It is recommended to open up the router and connect a serial FTDI adapter on the board to get a better picture of what is going on.</li>
+  </ul>
+
+  <h2>Step 0 (Optional): Connect FTDI adapter to the board</h2>
+  <p>Connecting a <strong>3.3V USB-to-TTL (FTDI)</strong> serial adapter lets you watch the bootloader in real time, confirm when BOOTP triggers, see the exact reason if an image is rejected, and time the bank failover step accurately.</p>
+  <ol>
+    <li>Unplug the router, open the casing, and locate the 4-pin serial interface header (<code>J4</code>) on the PCB as shown below.</li>
+  </ol>
+  <img src="router_far.jpg" alt="Serial Interface Location on PCB">
+  <ol start="2">
+    <li>Solder pin headers (or wires) to <code>J4</code> if not already populated. On boards where the serial resistors are unpopulated, <strong>bridge the two pairs of pads</strong> directly below the header with thin wire so the TX/RX lines are connected.</li>
+  </ol>
+  <img src="router_serial_close.jpg" alt="Serial Header Pinout and Pad Bridge">
+  <ol start="3">
+    <li>Make sure your FTDI adapter is set to <strong>3.3V</strong> logic and connect only three wires:
+      <ul>
+        <li>Router <code>GND</code> &rarr; FTDI <code>GND</code></li>
+        <li>Router <code>TX</code> &rarr; FTDI <code>RX</code></li>
+        <li>Router <code>RX</code> &rarr; FTDI <code>TX</code></li>
+      </ul>
+    </li>
+    <li><strong>Do NOT connect the <code>3.3V</code> pin</strong> &mdash; the router must be powered by its own power adapter.</li>
+    <li>Open a serial terminal (such as <strong>PuTTY</strong> or <strong>Tera Term</strong>) on your FTDI adapter&rsquo;s COM port using <code>115200</code> baud, <code>8N1</code> (8 data bits, no parity, 1 stop bit), and <strong>Flow control: None</strong>.</li>
+  </ol>
+
+  <h2>Step 1: Configure a static IP on your PC</h2>
+  <p>Disconnect from Wi-Fi and unplug any other network cables so only the Ethernet adapter connected to the router is active. Temporarily <strong>disable Windows Firewall</strong> (and any third-party firewall/antivirus) so BOOTP and TFTP traffic is not blocked.</p>
+  <p>Open your Ethernet adapter&rsquo;s <strong>Internet Protocol Version 4 (TCP/IPv4)</strong> properties and set:</p>
+  <ul>
+    <li><strong>IP address:</strong> <code>192.168.1.2</code></li>
+    <li><strong>Subnet mask:</strong> <code>255.255.255.0</code></li>
+    <li><strong>Default gateway:</strong> Leave blank</li>
+  </ul>
+
+  <h2>Step 2: Prepare Tftpd32 / Tftpd64</h2>
+  <p>Extract Tftpd32 into a simple folder (e.g. <code>C:\tftp</code>) and copy your firmware file into that same folder. Rename the firmware file to <code>firmware.rbi</code> (or adjust the <strong>Boot File</strong> field in Step 4 to match your exact filename).</p>
+  <p>Right-click <code>tftpd32.exe</code> and select <strong>Run as administrator</strong>. Open <strong>Settings</strong>, go to the <strong>GLOBAL</strong> tab, and make sure both <strong>TFTP Server</strong> and <strong>DHCP Server</strong> are checked.</p>
+
+  <h2>Step 3: Configure the TFTP tab</h2>
+  <p>Switch to the <strong>TFTP</strong> tab in Tftpd32 Settings and match the configuration shown below. Leaving <strong>Base Directory</strong> as <code>.</code> uses the same folder as <code>tftpd32.exe</code>.</p>
+  <img src="TFTP.jpg" alt="Tftpd32 TFTP Settings">
+
+  <h2>Step 4: Configure the DHCP tab</h2>
+  <p>Switch to the <strong>DHCP</strong> tab and match the configuration shown below. Make sure <strong>Boot File</strong> matches the exact filename and extension of your firmware file.</p>
+  <img src="DHCP.jpg" alt="Tftpd32 DHCP Settings">
+  <p>Click <strong>OK</strong>, close Tftpd32 completely, and reopen it as <strong>Administrator</strong> so all changes take effect. Verify that <strong>Server interfaces</strong> on the main window is set to <code>192.168.1.2</code>.</p>
+
+  <h2>Step 5: Enter BOOTP recovery mode and flash</h2>
+  <ol>
+    <li>Plug the Ethernet cable from your PC into <strong>LAN Port 1</strong> on the gateway and unplug all other cables (including DSL/phone lines).</li>
+    <li>Power <strong>OFF</strong> the gateway and wait 5 seconds.</li>
+    <li>Press and hold the recessed <strong>Reset</strong> button with a paperclip (some models use the <strong>WPS</strong> or <strong>Wi-Fi</strong> button instead).</li>
+    <li>While holding the button, power <strong>ON</strong> the gateway.</li>
+    <li>Keep holding for <strong>10&ndash;15 seconds</strong> until a file transfer progress bar pops up in Tftpd32, then release the button.</li>
+  </ol>
+
+  <h2>Step 6: Wait for the flash and reboot</h2>
+  <p>Once the Tftpd32 progress bar reaches 100%, <strong>do not touch or unplug the router</strong>. Wait <strong>2&ndash;5 minutes</strong> while the gateway verifies the image, writes it to flash memory, and reboots automatically.</p>
+  <p>When the power LED turns solid green, set your PC&rsquo;s Ethernet adapter back to <strong>Obtain an IP address automatically (DHCP)</strong>, re-enable Windows Firewall, and open your browser to <code>192.168.1.1</code> or <code>192.168.1.254</code>.</p>
+
+  <h2>Step 7: If it still boots the old firmware (Force Bank Failover)</h2>
+  <p>Technicolor gateways use dual flash banks (<code>bank_1</code> and <code>bank_2</code>). BOOTP recovery often flashes your new firmware into the inactive bank without switching the active boot bank. If the router reboots back into the old ISP firmware, use the method below to switch banks:</p>
+  <ul>
+    <li><strong>Force Bootloader Failover:</strong>
+      <ol>
+        <li>Power <strong>ON</strong> the gateway and wait until the Linux kernel begins loading (about 5&ndash;10 seconds after power-on, or the moment <code>Starting the Linux kernel</code> appears if using a serial console).</li>
+        <li>Immediately unplug the power cable/turn switch off to interrupt the boot.</li>
+        <li>Wait 5 seconds, plug the power back in, and repeat this interruption <strong>3 to 4 times in a row</strong>.</li>
+        <li>Plug the power back in one final time and leave it alone. After 3 consecutive failed boots on the old bank, the bootloader will automatically fail over to the newly flashed bank.</li>
+      </ol>
+    </li>
+  </ul>
+
+  <div class="note">
+    <strong>POST-FLASH REMINDER:</strong> After using Bootloader Failover to boot into the new firmware, complete <strong>Bank Planning</strong> as soon as you gain root access so future reboots stay on your new firmware permanently.
+  </div>
+
+  <hr>
+
+  <h2>Troubleshooting</h2>
+  <ul>
+    <li><strong>Transfer never starts:</strong> Confirm Windows Firewall is disabled for both Private and Public networks, ensure <code>192.168.1.2</code> is selected in Tftpd32, and verify the firmware filename matches the <strong>Boot File</strong> field exactly. If Tftpd32 behaves unexpectedly, close it, delete <code>tftpd32.ini</code>, and reconfigure.</li>
+    <li><strong>TFTP aborts with 0 kB received:</strong> Check that your DHCP <strong>IP pool start address</strong> (<code>192.168.1.254</code>) is different from your PC&rsquo;s static IP (<code>192.168.1.2</code>). If both use the same IP, the transfer will fail due to an IP conflict.</li>
+    <li><strong>Image rejected by bootloader:</strong> Check that the firmware matches your board ID and expected format (<code>.rbi</code> vs <code>.bli</code>). If you have a USB-to-TTL serial adapter connected, the boot log will print the exact reason an image was rejected.</li>
+  </ul>
+
+</body>
+</html>

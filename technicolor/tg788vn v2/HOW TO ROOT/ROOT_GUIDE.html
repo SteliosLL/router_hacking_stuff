@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technicolor TG788vn V2 Root Guide</title>
+  <style>
+    body {
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: #fff;
+    }
+    h1 {
+      font-size: 1.4rem;
+      border-bottom: 2px solid #222;
+      padding-bottom: 0.4rem;
+    }
+    h2 {
+      font-size: 1.05rem;
+      margin-top: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+    p {
+      margin: 0.5rem 0;
+    }
+    ul {
+      margin: 0.5rem 0 0.75rem 1.25rem;
+      padding: 0;
+    }
+    li {
+      margin: 0.25rem 0;
+    }
+    .note {
+      background: #f6f6f6;
+      border-left: 4px solid #555;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+    }
+    pre {
+      background: #f4f4f4;
+      border: 1px solid #ddd;
+      padding: 0.75rem 1rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+    }
+    p code {
+      background: #f4f4f4;
+      padding: 0.1rem 0.3rem;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #ccc;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>TELMEX / Technicolor Gateway (vdnt-w_telmex) - Root SSH Access Procedure</h1>
+
+  <p><strong>All files required for this exploit to work can be found in the repo.</strong></p>
+
+  <div class="note">
+    <strong>NOTE:</strong> This exploit may not work on all firmware versions. It has been verified to work 100% on the Telmex <code>17.2.0279</code> firmware. You can update your router to that version to be sure it will work. Depending on your current firmware version, you can flash <code>(telmex)vdnt-w_TG788vnV2_17.2.0279_Upgrade.rbi</code> using the stock web UI, the hidden upgrade page, AutoFlashGUI, or TFTPD32 (a bit harder).
+  	<br><a href="FIRMWARE_UPGRADE_GUIDE.html">Firmware Update Guide</a></div>
+
+  <h2>Step 1: Connect to the router via SSH</h2>
+  <p>Enter the <code>TELMEX</code> user password when prompted (the password is the wireless key printed on the back of the router).</p>
+  <pre><code>ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa TELMEX@192.168.1.254</code></pre>
+
+  <h2>Step 2: Inject the root/SSH payload into the WPS button handler</h2>
+  <p>Run this inside the <code>TELMEX&gt;</code> prompt. This sets the root password to <code>root</code>, enables the Dropbear SSH server on LAN port 22, opens port 22 in the firewall, and automatically restores the default WPS script after running.</p>
+  <pre style="margin: 0px; padding: 0px;"><code class="bbc_code" style="overflow: scroll;">set uci.button.button.@wps.handler &quot;sed -i 's#/root:.*$#/root:/bin/ash#' /etc/passwd &amp;&amp; echo root:root | chpasswd &amp;&amp; sed -i -e 's/#//' -e 's#askconsole:.*\$#askconsole:/bin/ash#' /etc/inittab &amp;&amp; (uci -q delete dropbear.afg || true) &amp;&amp; uci add dropbear dropbear &amp;&amp; uci rename dropbear.@dropbear[-1]=afg &amp;&amp; uci set dropbear.afg.enable='1' &amp;&amp; uci set dropbear.afg.Interface='lan' &amp;&amp; uci set dropbear.afg.Port='22' &amp;&amp; uci set dropbear.afg.IdleTimeout='600' &amp;&amp; uci set dropbear.afg.PasswordAuth='on' &amp;&amp; uci set dropbear.afg.RootPasswordAuth='on' &amp;&amp; uci set dropbear.afg.RootLogin='1' &amp;&amp; (uci set dropbear.lan.enable='0' || true) &amp;&amp; uci commit dropbear &amp;&amp; /etc/init.d/dropbear enable &amp;&amp; /etc/init.d/dropbear restart &amp;&amp; (uci -q set $(uci show firewall | grep -m 1 $(fw3 -q print | egrep 'iptables -t filter -A zone_lan_input -p tcp -m tcp --dport 22 -m comment --comment \&quot;!fw3: .+\&quot; -j DROP' | sed -n -e 's/^iptables.\+fw3: \(.\+\)\&quot;.\+/\1/p') | sed -n -e \&quot;s/\(.\+\).name='.\+'$/\1/p\&quot;).target='ACCEPT' || true) &amp;&amp; uci commit firewall &amp;&amp; /etc/init.d/firewall reload &amp;&amp; uci set button.wps.handler='wps_button_pressed.sh' &amp;&amp; uci commit&quot;</code></pre>
+
+  <h2>Step 3: Verify the payload was saved properly (Optional)</h2>
+  <p>Output should display the full command string you just set.</p>
+  <pre><code>get uci.button.button.@wps.handler</code></pre>
+
+  <h2>Step 4: Apply the configuration changes</h2>
+  <p>Output should say: <code>Apply command sent</code></p>
+  <pre><code>apply</code></pre>
+
+  <h2>Step 5: Trigger the payload</h2>
+  <p>Physically press and release the WPS button on the router (hold for 1&ndash;2 seconds, <strong>not</strong> more than 3 seconds).</p>
+
+  <h2>Step 6: Verify the payload executed</h2>
+  <p>Run this in the <code>TELMEX&gt;</code> prompt after pressing the WPS button. If successful, the output will have reverted back to <code>wps_button_pressed.sh</code>.</p>
+  <pre><code>get uci.button.button.@wps.handler</code></pre>
+
+  <h2>Step 7: Exit the TELMEX CLI</h2>
+  <pre><code>exit</code></pre>
+
+  <h2>Step 8: Log in as root via SSH</h2>
+  <p>Password is: <code>root</code></p>
+  <pre><code>ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa root@192.168.1.254</code></pre>
+  <p>If everything went correctly, it should drop you right into the OpenWrt terminal.</p>
+
+  <hr>
+
+  <h2>Bank Planning</h2>
+  <p><strong>Next, it is strongly recommended to proceed to the Bank Planning step</strong> so that if your router fails to boot or you want to reset it, it doesn't boot back into the old firmware.</p>
+  <p>You can follow this guide: <a href="https://hack-technicolor.readthedocs.io/en/stable/Hacking/PostRoot/#bank-planning">https://hack-technicolor.readthedocs.io/en/stable/Hacking/PostRoot/#bank-planning</a></p>
+  <p><strong>In short:</strong></p>
+  <pre><code># Ensure two banks match in sizes
+[ $(grep -c bank_ /proc/mtd) = 2 ] &amp;&amp; \
+[ "$(grep bank_1 /proc/mtd | cut -d' ' -f2)" = \
+"$(grep bank_2 /proc/mtd | cut -d' ' -f2)" ] &amp;&amp; {
+# Clone and verify firmware into bank_2 if applicable
+[ "$(cat /proc/banktable/booted)" = "bank_1" ] &amp;&amp; {
+mtd -e bank_2 write /dev/$(grep bank_1 /proc/mtd | cut -d: -f1) bank_2 &amp;&amp; \
+echo Verifying ... &amp;&amp; \
+[ $(sha256sum /dev/$(grep bank_1 /proc/mtd | cut -d: -f1) /dev/$(grep bank_2 /proc/mtd | cut -d: -f1) | cut -d' ' -f1 | sort -u | wc -l ) -eq 1 ] || \
+{ echo Clone verification failed, retry; exit; } }
+# Make a temp copy of overlay for booted firmware
+cp -rf /overlay/$(cat /proc/banktable/booted) /tmp/bank_overlay_backup
+# Clean up jffs2 space by removing existing old overlays
+rm -rf /overlay/*
+# Use the previously made temp copy as overlay for bank_2
+cp -rf /tmp/bank_overlay_backup /overlay/bank_2
+# Activate bank_1
+echo bank_1 &gt; /proc/banktable/active
+# Make sure above changes get written to flash
+sync
+# Erase firmware in bank_1
+mtd erase bank_1;
+# Emulate system crash to hard reboot
+echo c &gt; /proc/sysrq-trigger; }
+# end</code></pre>
+
+  <hr>
+
+  <h2>Final Step: Root Access Hardening and Debloating</h2>
+  <p>Once you have root access and bank planning set up, it is important to lock down the router and strip out unnecessary ISP services. Running the commands below will:</p>
+  <ul>
+    <li><strong>Prevent remote ISP lockouts and forced updates:</strong> Disables CWMP (TR-069) so your ISP cannot remotely push firmware updates or revoke your root access.</li>
+    <li><strong>Remove ISP telemetry and bloat:</strong> Disables background monitoring agents and public hotspot services (Telstra monitoring and Air/Fon WiFi).</li>
+    <li><strong>Secure SSH access:</strong> Clears any default authorized SSH keys and ensures SSH is disabled on the WAN interface.</li>
+    <li><strong>Free up flash storage:</strong> Removes unused stock packages to reclaim space on gateways with small flash memory.</li>
+  </ul>
+  <p>Run the following commands inside your root SSH terminal (<strong>you can 
+  copy paste the entire text. ignore any errors</strong>):</p>
+  <pre><code># Disable CWMP
+uci delete cwmpd.cwmpd_config
+uci delete firewall.cwmpd
+uci del_list watchdog.@watchdog[0].pidfile='/var/run/cwmpd.pid'
+uci del_list watchdog.@watchdog[0].pidfile='/var/run/cwmpevents.pid'
+uci commit
+/etc/init.d/watchdog-tch reload
+/etc/init.d/cwmpd disable
+/etc/init.d/cwmpd stop
+/etc/init.d/cwmpdboot disable
+/etc/init.d/cwmpdboot stop
+/etc/init.d/zkernelpanic disable
+/etc/init.d/zkernelpanic stop
+
+# Disable CWMP - extra, in case you think it may resurrect
+uci set cwmpd.cwmpd_config.state=0
+uci set cwmpd.cwmpd_config.acs_url='https://127.0.1.1:7547/'
+uci set cwmpd.cwmpd_config.use_dhcp=0
+uci set cwmpd.cwmpd_config.interface=loopback
+uci set cwmpd.cwmpd_config.enforce_https=1
+uci commit cwmpd
+
+# Disable Telstra monitoring
+uci delete tls-vsparc.Config
+uci delete tls-vsparc.Passive
+uci delete autoreset.vsparc_enabled
+uci delete autoreset.thor_enabled
+uci delete wifi_doctor_agent.acs
+uci delete wifi_doctor_agent.config
+uci delete wifi_doctor_agent.as_config
+uci commit
+
+# Disable Telstra Air/Fon WiFi
+/etc/init.d/hotspotd stop
+/etc/init.d/hotspotd disable
+uci delete dhcp.hotspot
+uci delete dhcp.fonopen
+uci commit
+
+# Remove any default SSH pubkey
+echo &gt; /etc/dropbear/authorized_keys
+# Disable SSH access over wan
+uci set dropbear.wan.enable='0'
+uci commit dropbear
+
+# Free space for gateways with small flash
+find /rom/usr/lib/ipk -type f |xargs -n1 basename | cut -f 1 -d '_' |xargs opkg --force-removal-of-dependent-packages remove</code></pre>
+
+</body>
+</html>
