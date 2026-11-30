@@ -1,4 +1,4 @@
-For posterity, the following steps allow to recover OpenWrt on a DGND3700v2 after this bug:
+The following steps allow to recover OpenWrt on a DGND3700v2 after this bug:
 
 Interrupt the bootloader countdown on the serial console.
 Open 192.168.1.1 in a browser.
