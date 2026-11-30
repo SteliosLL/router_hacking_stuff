@@ -1,0 +1,19 @@
+# Repository Contents
+
+## Technicolor
+
+**Tools:** Technicolor-specific utilities (exploits, firmware upgrade tools)
+
+**Guides:** Firmware upgrade guide
+
+**Supported Models:**
+- **TG788vn v2**
+  - Rooting guide plus extra quality of live improvements
+ 
+
+## NETGEAR
+
+**Supported Models:**
+- **N600 DGND3700v2**
+  - Known working OpenWrt versions (plus other versions too) + stock firmware
+ 
