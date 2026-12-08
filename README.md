@@ -6,14 +6,14 @@
 
 **Guides:** Firmware upgrade guide
 
-**Supported Models:**
+**Available Models:**
 - **TG788vn v2**
   - Rooting guide plus extra quality of live improvements
  
 
 ## NETGEAR
 
-**Supported Models:**
+**Available Models:**
 - **N600 DGND3700v2**
   - Known working OpenWrt versions (plus other versions too) + stock firmware
  
