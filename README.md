@@ -15,5 +15,7 @@
 
 **Available Models:**
 - **N600 DGND3700v2**
-  - Known working OpenWrt versions (plus other versions too) + stock firmware
+  - Known working OpenWrt version
+  - Stock firmware image
+  - Other (buggy) OpenWrt versions
  
