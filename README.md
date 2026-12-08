@@ -9,6 +9,7 @@
 **Available Models:**
 - **TG788vn v2**
   - Rooting guide plus extra quality of live improvements
+  - Telmex firmware upgrade .rbi image
  
 
 ## NETGEAR
